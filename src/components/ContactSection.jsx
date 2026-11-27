@@ -44,15 +44,14 @@ export const ContactSection = () => {
     }
   };
   return (
-    <section id="contact" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
+    <section id="contact" className="section bg-secondary/30">
+      <div className="container max-w-5xl">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
           Get In <span className="text-primary"> Touch</span>
         </h2>
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Have a project in mind or want to collaborate? Feel free to reach out.
-          I'm always open to discussing new opportunities.
+          Hiring for software engineering roles, or want to collaborate? Send me a message.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
@@ -85,16 +84,14 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Kurukshetra, Haryana, India
-                  </a>
+                  <p className="text-muted-foreground">Kurukshetra, Haryana, India</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div
-            className="bg-card p-8 rounded-lg shadow-xs"
+            className="card p-8"
           >
             <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
 
@@ -113,7 +110,7 @@ export const ContactSection = () => {
                   name="name"
                   required
                   className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="Sarthak..."
+                  placeholder="Your name"
                 />
               </div>
 

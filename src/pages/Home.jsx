@@ -15,10 +15,10 @@ export const Home = () => {
       {/* Main Content */}
       <main>
         <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />
+        <ExperienceSection />
+        <AboutSection />
         <ContactSection />
       </main>
 

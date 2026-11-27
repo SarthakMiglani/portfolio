@@ -1,7 +1,31 @@
-import { Star, Type, Code, Users, Trophy } from "lucide-react";
+import { Briefcase, Server, Star, Users } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
 
 const experiences = [
   {
+    icon: Briefcase,
+    company: "Walmart Global Tech India",
+    role: "Software Engineering Intern",
+    date: "May 2026 – Present",
+    description: [
+      "Built automated validation frameworks and QA workflows in Java and Scala for large-scale internal platforms, including the Real-Time Notification Service (RDNC).",
+      "Developed customer labeling pipelines in Scala that process millions of records into segmentation labels from business rules.",
+      "Contributed to an AI-assisted internal hackathon solution that keeps test code, execution results and documentation in sync.",
+    ],
+  },
+  {
+    icon: Server,
+    company: "Herbal Times",
+    role: "Subscription Delivery Platform",
+    date: "Project-based",
+    description: [
+      "Built a subscription and delivery backend with 16 REST API domains and a 16-table PostgreSQL schema, secured with JWT and Google OAuth role-based access.",
+      "Developed an idempotent scheduled job pipeline for order freeze, generation and delivery-sheet snapshots with missed-job recovery, processing 100+ recurring orders a day.",
+      "Engineered an append-only wallet ledger with row-level locking and atomic transactions to prevent balance race conditions.",
+    ],
+  },
+  {
+    icon: Star,
     company: "VinnovateIT",
     role: "Technical Committee member",
     date: "April 2025 – Present",
@@ -10,20 +34,9 @@ const experiences = [
       "Maintained and regularly updated the club's official website to showcase ongoing projects, events, and initiatives.",
       "Led technical initiatives to streamline student services, contributing to increased engagement and reduced manual workload."
     ],
-    icon: <Star className="h-8 w-8 text-primary" />,
   },
   {
-    company: "Smart India Hackathon",
-    role: "Finalist",
-    date: "September 2025",
-    description: [
-      "Selected as a finalist in a nationwide hackathon focused on solving real-world problems.",
-      "Developed a scalable solution addressing a key challenge statement.",
-      "Collaborated with a diverse team to deliver a functional prototype under tight deadlines."
-    ],
-    icon: <Trophy className="h-8 w-8 text-primary" />,
-  },
-  {
+    icon: Users,
     company: "VinHack",
     role: "Organizer & Mentor",
     date: "September 2025",
@@ -32,63 +45,51 @@ const experiences = [
       "Guided teams in ideation, development, and presentation of innovative tech solutions.",
       "Fostered a collaborative environment for learning and networking."
     ],
-    icon: <Users className="h-8 w-8 text-primary" />,
   },
-  {
-    company: "Google-DSC WomenTechies'25",
-    role: "Finalist out of 200+ teams",
-    date: "April 2025",
-    description: [
-      "Built a project under the AI/ML track with real-world applications.",
-      "Worked with React, Kotlin, and Python to create a scalable solution.",
-      "Developed a cloud-integrated system for real-time data processing.",
-      "Focused on user-centric design and efficient backend architecture."
-    ],
-    icon: <Code className="h-8 w-8 text-primary" />,
-  },
-  {
-    company: "Tredence-InfinityAI",
-    role: "Finalist out of 1000+ teams",
-    date: "March 2025",
-    description: [
-      "Built a project under the AI/ML track with real-world applications.",
-      "Worked with React, Kotlin, and Python to create a scalable solution.",
-      "Developed a platform to analyze legal documents.",
-      "Focused on user-centric design and efficient backend architecture."
-    ],
-    icon: <Type className="h-8 w-8 text-primary" />,
-  }
 ];
 
-export const ExperienceSection = () => {
-  return (
-    <section id="experience" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          My <span className="text-primary"> Experience</span>
-        </h2>
-        <div className="relative border-l-2 border-primary/30 ml-4">
-          {experiences.map((exp, idx) => (
-            <div key={idx} className="mb-12 flex items-start group">
-              <div className="absolute -left-6 flex items-center justify-center bg-background border-4 border-primary/60 rounded-full shadow-lg w-12 h-12">
-                {exp.icon}
+const achievements = [
+  ["Walmart Sparkplug Summer Internship Program", "Top 150 of 6000+ applicants", "2026"],
+  ["Smart India Hackathon", "Finalist", "2025"],
+  ["Google DSC WomenTechies", "Top 5 of 800+ teams", "2025"],
+  ["Tredence InfinityAI", "Finalist among 2000+ teams", "2025"],
+  ["Meta Hacker Cup", "Global rank 1322 in Round 2", "2025"],
+];
+
+export const ExperienceSection = () => (
+  <section id="experience" className="section">
+    <div className="container max-w-5xl">
+      <SectionHeading eyebrow="Experience" title="Work and campus roles" />
+      <ol className="relative ml-6 space-y-10 border-l-2 border-primary/30">
+        {experiences.map(({ icon: Icon, ...exp }) => (
+          <li key={exp.company} className="group relative pl-10 md:pl-12">
+            <span className="absolute -left-[25px] top-4 flex h-12 w-12 items-center justify-center rounded-full border-4 border-primary/60 bg-background">
+              <Icon className="h-5 w-5 text-primary" />
+            </span>
+            <div className="card transition-transform duration-300 group-hover:scale-[1.02]">
+              <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
+                <h3 className="text-lg font-semibold text-primary">{exp.company}</h3>
+                <p className="text-sm text-muted-foreground">{exp.date}</p>
               </div>
-              <div className="ml-12 bg-card/80 rounded-xl shadow-lg p-6 w-full border border-border backdrop-blur-md transition-transform duration-300 group-hover:scale-[1.02]">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                  <span className="text-primary font-semibold text-lg" style={{fontFamily: 'Oswald'}}>{exp.company}</span>
-                  <span className="text-muted-foreground text-sm md:text-base mt-1 md:mt-0">{exp.date}</span>
-                </div>
-                <div className="text-xl font-bold mb-2" style={{fontFamily: 'Oswald'}}>{exp.role}</div>
-                <ul className="list-disc pl-5 text-muted-foreground text-base space-y-1">
-                  {exp.description.map((desc, i) => (
-                    <li key={i}>{desc}</li>
-                  ))}
-                </ul>
-              </div>
+              <p className="mt-1 text-xl font-semibold">{exp.role}</p>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+                {exp.description.map((line) => <li key={line}>{line}</li>)}
+              </ul>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="mt-16 mb-6 text-xl font-semibold">Achievements</h3>
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {achievements.map(([title, detail, year]) => (
+          <li key={title} className="card">
+            <p className="text-xs text-muted-foreground">{year}</p>
+            <p className="mt-2 font-semibold">{title}</p>
+            <p className="mt-1 text-sm text-primary">{detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
