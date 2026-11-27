@@ -9,7 +9,7 @@ export const HeroSection = () => (
   <section id="hero" className="relative pt-32 pb-20 md:pt-40 md:pb-28">
     <div className="container grid items-center gap-16 lg:grid-cols-[1.05fr_1fr]">
       <div>
-        <img src="/projects/profile.jpg" alt="Sarthak Miglani" className="h-24 w-24 rounded-full border border-border object-cover" />
+        <img src="/projects/profile.jpg" alt="Sarthak Miglani" className="h-44 w-44 rounded-full border-2 border-primary/60 object-cover md:h-56 md:w-56" />
         <h1 className="mt-8 text-4xl md:text-6xl font-semibold leading-[1.08]">
           Software <span className="text-primary">engineer</span>
         </h1>
